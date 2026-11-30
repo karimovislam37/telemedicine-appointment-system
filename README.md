@@ -29,7 +29,7 @@
 - [DFD: 1-деңгейлі диаграмма](docs/analysis/dfd-level1.png) ([drawio](docs/analysis/dfd-level1.drawio))
 - [ERD: деректер қорының моделі](docs/database/erd.png) ([drawio](docs/database/erd.drawio))
 - [SQL: деректер қорының схемасы және сұраныстар](docs/database/schema.sql)
-- [SQL: сұраныстар нәтижесі](docs/database/query-results.png)
+- [SQL: сұраныстар нәтижесі](docs/database/query-results.png)   
 
 
 Негізгі сценарий: пациенттің дәрігер қабылдауына онлайн жазылуы.
