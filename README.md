@@ -35,32 +35,35 @@
 
 ## Интерфейс
 
+### Навигация және экран макеттері
 - [Навигация диаграммасы](docs/ui/navigation.png) ([drawio](docs/ui/navigation.drawio))
-- [01. Кіру экраны](docs/ui/screens/01-login.png)
-- [02. Басты бет](docs/ui/screens/02-home.png)
-- [03. Дәрігерлер тізімі](docs/ui/screens/03-doctors.png)
-- [04. Қабылдауға жазылу формасы](docs/ui/screens/04-appointment.png)
-- [05. Электронды медициналық карта](docs/ui/screens/05-medical-record.png)
-- [06. Жеке профиль](docs/ui/screens/06-profile.png)
+- [01. Кіру экраны](docs/ui/screens/01-login.png) ([drawio](docs/ui/screens/01-login.drawio))
+- [02. Басты бет](docs/ui/screens/02-home.png) ([drawio](docs/ui/screens/02-home.drawio))
+- [03. Дәрігерлер тізімі](docs/ui/screens/03-doctors.png) ([drawio](docs/ui/screens/03-doctors.drawio))
+- [04. Қабылдауға жазылу формасы](docs/ui/screens/04-appointment.png) ([drawio](docs/ui/screens/04-appointment.drawio))
+- [05. Қате хабарламасы (Sequence alt)](docs/ui/screens/05-error-state.png) ([drawio](docs/ui/screens/05-error-state.drawio))
+- [06. Электронды медициналық карта](docs/ui/screens/06-medical-record.png) ([drawio](docs/ui/screens/06-medical-record.drawio))
+- [07. Жеке профиль](docs/ui/screens/07-profile.png) ([drawio](docs/ui/screens/07-profile.drawio))
 - [Интерфейсті бағалау есебі](docs/ui/evaluation.md)
 
-### Түстер кестесі
+### Түстер кестесі (appointments.status мәндеріне сәйкес)
 
-| Элемент / `status` мәні | Түс | Қолданылуы |
+| Түс атауы | HEX коды | Қолданылу мақсаты / schema.sql status мәні |
 |---|---|---|
-| `pending` | Сары (`#FACC15`) | Күтудегі қабылдау өтінімінің мәртебесі |
-| `approved` | Жасыл (`#22C55E`) | Расталған қабылдау мәртебесі |
-| `rejected` | Қызыл (`#EF4444`) | Бас тартылған мәртебе және қате хабарламалары |
-| Негізгі акцент | Көк (`#2563EB`) | Негізгі әрекет батырмалары мен белсенді элементтер |
-| Фон / мәтін | Қою сұр / Ақ (`#0F172A` / `#F8FAFC`) | Интерфейс фоны мен негізгі мәтін |
+| Көк (Primary) | #2563EB | Негізгі батырмалар, тақырыптар және appointments.status = 'completed' (Аяқталған қабылдау) |
+| Ашық сұр / Ақ | #F8FAFC | Экран фоны, енгізу өрістері және ақпараттық карточкалар |
+| Сары (Warning) | #F59E0B | appointments.status = 'pending' (Күтудегі қабылдау өтінімі) |
+| Жасыл (Success) | #16A34A | appointments.status = 'confirmed' (Расталған қабылдау) |
+| Қызыл (Danger) | #EF4444 | Sequence alt қате экраны және өрістерді тексеру ескертулері |
 
-### Сәйкестік кестесі
+### Экрандар, талаптар және деректер қорының сәйкестік кестесі
 
-| Экран | Талап | Кесте (`schema.sql`) | Бағандар |
+| Экран | Талап | Кесте (schema.sql) | Бағандар |
 |---|---|---|---|
-| Кіру (`01-login.png`) | 1 | `users` | `email`, `password_hash` |
-| Басты бет (`02-home.png`) | 1, 6 | `users`, `appointments` | `id`, `full_name`, `appointment_date`, `status` |
-| Дәрігерлер тізімі (`03-doctors.png`) | 2 | `doctors` | `id`, `full_name`, `specialization`, `available_time` |
-| Қабылдауға жазылу (`04-appointment.png`) | 3 | `appointments` | `patient_id`, `doctor_id`, `appointment_date`, `reason`, `status` |
-| Медициналық карта (`05-medical-record.png`) | 5, 6 | `medical_records` | `id`, `appointment_id`, `diagnosis`, `prescription`, `created_at` |
-| Профиль (`06-profile.png`) | 1 | `users` | `id`, `full_name`, `email`, `phone` |
+| 01. Кіру экраны | 1 | users | iin, email, role |
+| 02. Басты бет | 1, 6, 7 | users, appointments | user_id, full_name, appointment_id, appointment_date, meeting_link, status |
+| 03. Дәрігерлер тізімі | 2, 8 | users, specializations, doctor_specializations | user_id, full_name, role, spec_name, department, experience_years, license_number |
+| 04. Қабылдауға жазылу формасы | 3, 4 | appointments | appointment_id, patient_id, doctor_id, appointment_date, meeting_link, status |
+| 05. Қате хабарламасы (Sequence alt) | 3 | appointments | doctor_id, appointment_date |
+| 06. Электронды медициналық карта | 5, 6 | medical_records, appointments, payments | record_id, appointment_id, symptoms, diagnosis, prescription, amount, payment_method, payment_status |
+| 07. Жеке профиль | 1 | users | user_id, full_name, iin, email, role |
